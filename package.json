@@ -1,0 +1,50 @@
+{
+  "name": "gemini-ground-search",
+  "version": "0.1.0",
+  "description": "OpenCode plugin — structured grounding analysis with Google Search",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pju-hoge/gemini-ground-search"
+  },
+  "publish": {
+    "access": "public"
+  },
+  "keywords": [
+    "opencode",
+    "plugin",
+    "gemini",
+    "grounding",
+    "search"
+  ],
+  "files": [
+    "dist",
+    "index.d.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "esbuild index.ts --outdir=dist --bundle --platform=node --format=esm --sourcemap --external:@opencode-ai/plugin",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@opencode-ai/plugin": "^1.0.150"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.0.0"
+  }
+}
