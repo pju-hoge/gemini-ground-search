@@ -77,7 +77,7 @@ const GeminiGroundSearchPlugin: Plugin = () => {
     tool: {
       opencode_gemini_search: tool({
         description:
-          "Perform a grounded web search using Gemini with Google Search. Returns an answer with inline citations, a ranked sources table, coverage percentage, ungrounded claims (potential hallucination risk), search queries used, and a full sources list.",
+          "Verify factual claims with grounded web search. Returns inline citations, source coverage %, and ungrounded claims. Use for verification tasks — NOT for general discovery (use websearch instead). Falls back to this tool when websearch is unavailable. Requires Google API auth.",
         args: {
           query: tool.schema.string().describe("The natural language search query."),
         },

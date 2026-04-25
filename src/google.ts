@@ -221,7 +221,17 @@ function splitSentences(text: string): { text: string; textStartIndex: number }[
 }
 
 export function extractSearchQueries(metadata: GeminiGroundingMetadata): string[] {
-  return metadata.webSearchQueries?.map(q => q.query) || [];
+  if (!metadata.webSearchQueries || metadata.webSearchQueries.length === 0) {
+    return [];
+  }
+
+  return metadata.webSearchQueries
+    .map(q => {
+      if (typeof q === "string") return q;
+      if (typeof q === "object" && q !== null && typeof q.query === "string") return q.query;
+      return null;
+    })
+    .filter((q): q is string => q !== null && q.trim().length > 0);
 }
 
 export function buildSourcesList(metadata: GeminiGroundingMetadata): SourceEntry[] {

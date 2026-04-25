@@ -3,7 +3,8 @@ import type { Auth as ProviderAuth } from "@opencode-ai/sdk";
 export type GetAuth = () => Promise<ProviderAuth | undefined>;
 
 export interface GeminiWebSearchQuery {
-  query: string;
+  query?: string;
+  [key: string]: unknown;
 }
 
 export interface GeminiSupportSegment {
